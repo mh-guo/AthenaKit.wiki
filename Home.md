@@ -10,3 +10,23 @@ One can write a similar script for running analysis of AthenaK simulation and ru
 
 ### for parallel run
 ``mpirun -n 2 python -u script.py -p ../simulation -t wpv -v simu.hydro_w``
+
+
+## Framework
+
+The key class is `AthenaData`, one can load the `AthenaK` output binary file or hdf5 file using 
+
+```
+import athenakit.athenakit as ak
+ad=ak.load(filename)
+```
+where `ad` is an `AthenaData` object which has various properties.
+
+### History file
+
+One can read the `AthenaK` history file using
+
+```
+ah=ak.hst(filename)
+```
+where `ah` is a `dict` containing the history of various variables
